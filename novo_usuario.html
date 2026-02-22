@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Novo Usuário - Mini Sistema</title>
+
+  <style>
+    :root{
+      --bg:#f6f3ef;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --line:#e7e2db;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+      --brand:#7c3aed;
+      --warn:#f97316;
+      --err:#dc2626;
+      --ok:#16a34a;
+      --radius:16px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 400px at 15% 10%, rgba(124,58,237,.14), transparent 55%),
+        radial-gradient(900px 400px at 85% 25%, rgba(249,115,22,.12), transparent 60%),
+        var(--bg);
+      color:var(--ink);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding:22px 14px;
+    }
+
+    main{
+      width:min(980px, 100%);
+      display:grid;
+      gap:16px;
+    }
+
+    header{
+      background:rgba(255,255,255,.78);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      backdrop-filter: blur(6px);
+    }
+
+    header h1{
+      margin:0;
+      font-size:18px;
+    }
+
+    header p{
+      margin:6px 0 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+    }
+
+    nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    a.btn, button{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--ink);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:650;
+      font-size:13px;
+      text-decoration:none;
+      display:inline-block;
+      box-shadow: 0 4px 10px rgba(0,0,0,.06);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    a.btn:hover, button:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px rgba(0,0,0,.08);
+    }
+
+    .primary{
+      border-color: rgba(124,58,237,.25);
+      background: rgba(124,58,237,.10);
+    }
+
+    .danger{
+      border-color: rgba(220,38,38,.22);
+      background: rgba(220,38,38,.10);
+    }
+
+    section{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    .layout{
+      display:grid;
+      gap:16px;
+    }
+
+    @media (min-width: 900px){
+      .layout{
+        grid-template-columns: 1.05fr .95fr;
+        align-items:start;
+      }
+    }
+
+    h2{
+      margin:0 0 8px 0;
+      font-size:16px;
+    }
+
+    .hint{
+      margin:0 0 14px 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    form{
+      display:grid;
+      gap:12px;
+      max-width:560px;
+    }
+
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      font-weight:650;
+      margin-bottom:6px;
+    }
+
+    input{
+      width:100%;
+      padding:11px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      outline:none;
+      background:#fff;
+      color:var(--ink);
+    }
+
+    input:focus{
+      border-color: rgba(124,58,237,.45);
+      box-shadow: 0 0 0 3px rgba(124,58,237,.15);
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:4px;
+    }
+
+    .msg{
+      display:none;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    .msg.ok{
+      display:block;
+      border-color: rgba(22,163,74,.25);
+      background: rgba(22,163,74,.08);
+      color:#14532d;
+    }
+
+    .msg.err{
+      display:block;
+      border-color: rgba(220,38,38,.25);
+      background: rgba(220,38,38,.08);
+      color:#7f1d1d;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    thead th{
+      text-align:left;
+      padding:12px;
+      font-size:13px;
+      color:var(--muted);
+      background: rgba(124,58,237,.06);
+      border-bottom:1px solid var(--line);
+    }
+
+    tbody td{
+      padding:12px;
+      border-bottom:1px solid var(--line);
+      font-size:14px;
+    }
+
+    tbody tr:hover{
+      background: rgba(249,115,22,.06);
+    }
+
+    footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      padding:6px 0 2px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <section style="padding:0; border:none; box-shadow:none; background:transparent;">
+        <h1>Novo Usuário</h1>
+        <p>Formulário para cadastro de novos usuários.</p>
+      </section>
+
+      <nav aria-label="Navegação">
+        <a class="btn" href="login.html">Voltar para Login</a>
+        <button class="danger" type="button" id="btnLimparTudo">Limpar usuários</button>
+      </nav>
+    </header>
+
+    <section class="layout">
+      <section>
+        <h2>Cadastro</h2>
+        <p class="hint"> nome, e-mail, senha e confirmar senha.</p>
+
+        <form id="formNovo">
+          <p>
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" required placeholder="Ex: Maria Silva">
+          </p>
+
+          <p>
+            <label for="email">E-mail</label>
+            <input id="email" type="email" required placeholder="Ex: maria@email.com">
+          </p>
+
+          <p>
+            <label for="senha">Senha</label>
+            <input id="senha" type="password" required minlength="4" placeholder="mínimo 4 caracteres">
+          </p>
+
+          <p>
+            <label for="confirmar">Confirmar senha</label>
+            <input id="confirmar" type="password" required minlength="4" placeholder="repita a senha">
+          </p>
+
+          <p class="actions">
+            <button class="primary" type="submit">Cadastrar</button>
+            <button type="reset">Resetar formulário</button>
+          </p>
+
+          <p id="msgNovo" class="msg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section>
+        <h2>Listagem de usuários</h2>
+
+        <table aria-label="Tabela de usuários">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>E-mail</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyUsers"></tbody>
+        </table>
+
+        <p class="actions" style="margin-top:12px;">
+          <button type="button" id="btnExemplos">Adicionar exemplos</button>
+        </p>
+
+        <p id="msgLista" class="msg" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Sistema de Cadastro  Desenvolvido como atividade educacional.</p>
+    </footer>
+  </main>
+
+  <script>
+    const KEY = "usuarios_trabalho_fixacao";
+    const $ = (s) => document.querySelector(s);
+
+    function getUsers(){
+      try{
+        const data = localStorage.getItem(KEY);
+        return data ? JSON.parse(data) : [];
+      }catch{
+        return [];
+      }
+    }
+
+    function setUsers(users){
+      localStorage.setItem(KEY, JSON.stringify(users));
+    }
+
+    function escapeHtml(texto){
+      return String(texto)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function showMsg(selector, text, type){
+      const el = $(selector);
+      el.textContent = text;
+      el.className = "msg " + (type === "ok" ? "ok" : "err");
+      el.style.display = "block";
+    }
+
+    function hideMsg(selector){
+      const el = $(selector);
+      el.style.display = "none";
+      el.className = "msg";
+      el.textContent = "";
+    }
+
+    function renderTable(){
+      const users = getUsers();
+      const tbody = $("#tbodyUsers");
+      tbody.innerHTML = "";
+
+      if(users.length === 0){
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="2" style="color:#6b7280;">Nenhum usuário cadastrado.</td>`;
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for(const u of users){
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${escapeHtml(u.nome)}</td><td>${escapeHtml(u.email)}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    $("#formNovo").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      hideMsg("#msgNovo");
+      hideMsg("#msgLista");
+
+      const nome = $("#nome").value.trim();
+      const email = $("#email").value.trim();
+      const senha = $("#senha").value;
+      const confirmar = $("#confirmar").value;
+
+      if(!nome || !email || !senha || !confirmar){
+        showMsg("#msgNovo", "Preencha todos os campos.", "err");
+        return;
+      }
+
+      if(senha !== confirmar){
+        showMsg("#msgNovo", "As senhas não conferem.", "err");
+        return;
+      }
+
+      const users = getUsers();
+      const existe = users.some(u => u.email.toLowerCase() === email.toLowerCase());
+
+      if(existe){
+        showMsg("#msgNovo", "Já existe um usuário com esse e-mail.", "err");
+        return;
+      }
+
+      users.push({ nome, email });
+      setUsers(users);
+
+      $("#formNovo").reset();
+      renderTable();
+      showMsg("#msgNovo", "Usuário cadastrado com sucesso!", "ok");
+    });
+
+    $("#btnExemplos").addEventListener("click", () => {
+      const users = getUsers();
+      const exemplos = [
+        { nome: "Ana Beatriz", email: "ana@exemplo.com" },
+        { nome: "João Pedro", email: "joao@exemplo.com" }
+      ];
+
+      for(const ex of exemplos){
+        const ok = !users.some(u => u.email.toLowerCase() === ex.email.toLowerCase());
+        if(ok) users.push(ex);
+      }
+
+      setUsers(users);
+      renderTable();
+      showMsg("#msgLista", "Exemplos adicionados.", "ok");
+    });
+
+    $("#btnLimparTudo").addEventListener("click", () => {
+      setUsers([]);
+      renderTable();
+      showMsg("#msgLista", "Usuários removidos.", "ok");
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
